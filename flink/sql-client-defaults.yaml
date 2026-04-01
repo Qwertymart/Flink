@@ -1,0 +1,9 @@
+execution:
+  type: streaming
+  target: remote
+  
+configuration:
+  rest.address: flink-jobmanager
+  rest.port: 8081
+  jobmanager.rpc.address: flink-jobmanager
+  execution.attached: false
