@@ -1,7 +1,5 @@
 
 # Потоковый ETL-пайплайн с использованием Apache Flink и Kafka
-[![CI Tests](https://github.com/MAILabs-Edu-2026/lab-nn-framework-team/actions/workflows/tests.yml/badge.svg)](https://github.com/MAILabs-Edu-2026/lab-nn-framework-team/actions/workflows/tests.yml)
-[![Artifacts](https://img.shields.io/badge/GitHub%20Actions-Artifacts-blue)](https://github.com/MAILabs-Edu-2026/lab-nn-framework-team/actions/workflows/tests.yml)
 
 Пайплайн автоматизирует процесс сбора данных из CSV-файлов, их трансляцию в очередь сообщений и потоковую трансформацию в аналитическую модель «Звезда».
 
