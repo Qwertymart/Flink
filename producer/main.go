@@ -28,7 +28,7 @@ func main() {
 	writer := &kafka.Writer{
 		Addr:                   kafka.TCP(broker),
 		Topic:                  topic,
-		Balancer:               &kafka.LeastBytes{},
+		Balancer:               &kafka.Hash{},
 		MaxAttempts:            10,
 		RequiredAcks:           kafka.RequireNone,
 		AllowAutoTopicCreation: true,
@@ -89,7 +89,7 @@ func createTopicIfNotExists(broker, topic string) {
 
 	err = conn.CreateTopics(kafka.TopicConfig{
 		Topic:             topic,
-		NumPartitions:     3,
+		NumPartitions:     4,
 		ReplicationFactor: 1,
 	})
 	if err != nil {
@@ -164,6 +164,7 @@ func processFile(path string, writer *kafka.Writer, fileIdx int) (int, error) {
 		}
 
 		batch = append(batch, kafka.Message{
+			//Key:   []byte(record[0]),
 			Value: jsonData,
 		})
 		count++

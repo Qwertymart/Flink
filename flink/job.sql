@@ -181,9 +181,8 @@ CREATE TABLE sink_fact_sales (
     'password' = 'password'
 );
 
--- вставка данных, можно объеденить в одну джобу(я закомментил это для наглядности). В данном случае
--- мы тратим больше ресурсов на чтение одних и тех же данных из кафки 6 раз
--- BEGIN STATEMENT SET;
+-- вставка данных, объединенная в одну джобу для оптимизации ресурсов
+BEGIN STATEMENT SET;
 
 INSERT INTO sink_customers
 SELECT sale_customer_id, customer_first_name, customer_last_name, customer_age, customer_email, customer_country, customer_postal_code, customer_pet_type, customer_pet_name, customer_pet_breed
@@ -215,4 +214,4 @@ SELECT id, sale_date, sale_customer_id, sale_product_id, sale_seller_id, supplie
 FROM kafka_source
 WHERE id IS NOT NULL;
 
--- END;
+END;
